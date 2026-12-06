@@ -30,8 +30,9 @@ On an Apple Silicon Mac, for example:
 
 ```sh
 curl -fsSLo keyparity https://github.com/keyparity/keyparity/releases/download/v0.1.2/keyparity-darwin-arm64
-gh attestation verify keyparity --repo keyparity/keyparity
-chmod +x keyparity && sudo mv keyparity /usr/local/bin/
+gh attestation verify keyparity --repo keyparity/keyparity \
+  --signer-workflow keyparity/keyparity/.github/workflows/release.yml &&
+  chmod +x keyparity && sudo mv keyparity /usr/local/bin/
 keyparity --version
 ```
 
