@@ -17,8 +17,9 @@ Only names written as a literal, in upper case: letters, digits and underscores,
 | Python | `.py` | `os.environ["NAME"]`, `os.environ.get("NAME")`, `os.getenv("NAME")` |
 | Go | `.go` | `os.Getenv("NAME")`, `os.LookupEnv("NAME")` |
 | Rust | `.rs` | `env::var("NAME")`, `env::var_os("NAME")`, including `std::env::var("NAME")` |
+| Ruby | `.rb` | `ENV["NAME"]`, `ENV.fetch("NAME")` |
 
-The bracket forms accept single quotes, double quotes or backticks, with spaces inside the brackets. Python calls accept single or double quotes. Go and Rust need double quotes, the way those languages write strings.
+The bracket forms accept single quotes, double quotes or backticks, with spaces inside the brackets. Python and Ruby calls accept single or double quotes. Go and Rust need double quotes, the way those languages write strings.
 
 What never matches is a name built while the program runs:
 
@@ -30,7 +31,7 @@ process.env[`${prefix}_URL`]; // not found
 
 keyparity reads your source as text. It can't know what `key` will hold, so rather than guess, it leaves it out. If a name you rely on is built like that, write it out in `.env.example` yourself, and it'll show as unused in the report.
 
-Other languages aren't scanned yet. Ruby is merged and ships in the next release. PHP is planned in [#19](https://github.com/keyparity/keyparity/issues/19).
+Other languages aren't scanned yet. PHP is planned in [#19](https://github.com/keyparity/keyparity/issues/19).
 
 ## What it reads from workflows
 

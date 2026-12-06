@@ -45,4 +45,4 @@ No `.env.example` yet? `npx keyparity generate-template` prints one built from y
 - [[Contributing]]: how to help
 - [[Security]]: how to report a vulnerability
 
-The current release is v0.1.2. What's coming next lives in the [milestones](https://github.com/keyparity/keyparity/milestones).
+The current release is v0.1.3. What's coming next lives in the [milestones](https://github.com/keyparity/keyparity/milestones).

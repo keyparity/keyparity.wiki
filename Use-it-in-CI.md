@@ -19,10 +19,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: npx --yes keyparity@0.1.2 audit --strict --skip-secrets
+      - run: npx --yes keyparity@0.1.3 audit --strict --skip-secrets
 ```
 
-It checks your code against `.env.example` and fails the job if a name is missing. It needs a `.env.example` (or `.env.template`) in the repo. Without one there's nothing to check against, so the job passes and the log says the local check was skipped. GitHub-hosted Ubuntu runners already have Node, so there's nothing to set up. Pinning `keyparity@0.1.2` means a new release can't change your CI's results without you choosing it.
+It checks your code against `.env.example` and fails the job if a name is missing. It needs a `.env.example` (or `.env.template`) in the repo. Without one there's nothing to check against, so the job passes and the log says the local check was skipped. GitHub-hosted Ubuntu runners already have Node, so there's nothing to set up. Pinning `keyparity@0.1.3` means a new release can't change your CI's results without you choosing it.
 
 Why `--skip-secrets`? Read on.
 
@@ -45,7 +45,7 @@ You can give the job a token that's allowed to read secret names. That's a bigge
 3. Hand it to `gh` through `GH_TOKEN`, and drop `--skip-secrets`:
 
 ```yaml
-      - run: npx --yes keyparity@0.1.2 audit --strict --repo "$GITHUB_REPOSITORY"
+      - run: npx --yes keyparity@0.1.3 audit --strict --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ secrets.KEYPARITY_TOKEN }}
 ```

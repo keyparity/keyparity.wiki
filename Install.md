@@ -14,6 +14,14 @@ Or install it globally, so `keyparity` is on your path:
 npm install -g keyparity
 ```
 
+From 0.1.3 on, every npm version is built and published by keyparity's own GitHub Actions workflow, with a provenance statement, and it installs no dependencies. To check the copy you installed, run this in the project that installed it:
+
+```sh
+npm audit signatures
+```
+
+You want to see `1 package has a verified attestation`.
+
 ## As a binary
 
 Every [release](https://github.com/keyparity/keyparity/releases/latest) has a self-contained binary for each system. No Node, no Bun, nothing else to install.
@@ -29,7 +37,7 @@ Every [release](https://github.com/keyparity/keyparity/releases/latest) has a se
 On an Apple Silicon Mac, for example:
 
 ```sh
-curl -fsSLo keyparity https://github.com/keyparity/keyparity/releases/download/v0.1.2/keyparity-darwin-arm64
+curl -fsSLo keyparity https://github.com/keyparity/keyparity/releases/download/v0.1.3/keyparity-darwin-arm64
 gh attestation verify keyparity --repo keyparity/keyparity \
   --signer-workflow keyparity/keyparity/.github/workflows/release.yml &&
   chmod +x keyparity && sudo mv keyparity /usr/local/bin/
