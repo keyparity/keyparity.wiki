@@ -1,0 +1,1 @@
+These docs describe keyparity v0.1.2. Something wrong or missing? [Open an issue](https://github.com/keyparity/keyparity/issues/new) or ask in [Discussions](https://github.com/keyparity/keyparity/discussions). MIT licensed.
