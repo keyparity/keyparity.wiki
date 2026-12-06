@@ -23,7 +23,7 @@ keyparity audit --skip-secrets
 
 ### An error about a folder, like `ENOENT: no such file or directory`
 
-The folder you passed to `--path` doesn't exist, or keyparity can't read it. Check the path. This exits 2.
+The folder you passed to `--path` doesn't exist, or keyparity can't read it. Check the path. For `audit` this exits 2. (`generate-template` exits 1 with a stack trace for now, [#55](https://github.com/keyparity/keyparity/issues/55).)
 
 ### My CI job exits 2
 
@@ -44,6 +44,7 @@ keyparity reads source as text and only matches names written out as literals. I
 - The name isn't upper case. `process.env.dbUrl` doesn't match.
 - It's in a file keyparity skips: a test, a fixture, a hidden folder, `node_modules` or `dist`. Try `--include-tests` if it's in a test.
 - The language isn't covered yet. [[How it works]] has the full list.
+- It's destructured, `const { PORT } = process.env`, or read with `process.env?.PORT`. Neither is found yet ([#40](https://github.com/keyparity/keyparity/issues/40)).
 - It's read some other way, through a config library, say, rather than `process.env` or `os.getenv`.
 
 ### A name shows as CI missing, but it's set

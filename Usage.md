@@ -80,7 +80,7 @@ The report is in color when your terminal supports it. Set `NO_COLOR=1` to turn 
 | Code | When |
 | --- | --- |
 | 0 | The audit ran. Without `--strict`, that's 0 even when things are missing. |
-| 1 | `--strict` is on and at least one name is CI missing or local missing. Unused names don't count. |
+| 1 | `--strict` is on and at least one name is CI missing or local missing. Unused names don't count. Also a mistyped flag, and `generate-template --write` when the file exists. |
 | 2 | The audit couldn't run: `gh` isn't installed or signed in, the secrets couldn't be listed, or the folder couldn't be read. The reason goes to stderr. |
 
 ### JSON output

@@ -31,7 +31,7 @@ On an Apple Silicon Mac, for example:
 ```sh
 curl -fsSLo keyparity https://github.com/keyparity/keyparity/releases/download/v0.1.2/keyparity-darwin-arm64
 gh attestation verify keyparity --repo keyparity/keyparity
-chmod +x keyparity && mv keyparity /usr/local/bin/
+chmod +x keyparity && sudo mv keyparity /usr/local/bin/
 keyparity --version
 ```
 
@@ -53,7 +53,7 @@ It exits 0 when the file is exactly what that workflow built, and fails otherwis
 
 ### SHA256SUMS
 
-Download `SHA256SUMS` from the same release, into the same folder as the binary. Then:
+Download `SHA256SUMS` from the same release, into the same folder as the binary. The check goes by file name, so run it before you rename the binary. If you used the `curl -o keyparity` line above, download the file again under its release name. Then:
 
 ```sh
 # macOS

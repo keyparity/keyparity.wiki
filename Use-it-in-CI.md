@@ -22,13 +22,13 @@ jobs:
       - run: npx --yes keyparity@0.1.2 audit --strict --skip-secrets
 ```
 
-It checks your code against `.env.example` and fails the job if a name is missing. GitHub-hosted Ubuntu runners already have Node, so there's nothing to set up. Pinning `keyparity@0.1.2` means a new release can't change your CI's results without you choosing it.
+It checks your code against `.env.example` and fails the job if a name is missing. It needs a `.env.example` (or `.env.template`) in the repo. Without one there's nothing to check against, so the job passes and the log says the local check was skipped. GitHub-hosted Ubuntu runners already have Node, so there's nothing to set up. Pinning `keyparity@0.1.2` means a new release can't change your CI's results without you choosing it.
 
 Why `--skip-secrets`? Read on.
 
 ## Why secrets are skipped in CI
 
-To list a repo's secrets, keyparity runs `gh secret list`, and GitHub only answers that for a token allowed to read the repo's secrets. The `GITHUB_TOKEN` that Actions gives every job can't be. Its [permissions](https://docs.github.com/en/actions/tutorials/authenticate-with-github_token) cover contents, issues, pull requests and so on, and there's no permission for secrets to grant it. So without `--skip-secrets`, the job stops with exit code 2, saying either that `gh` isn't signed in or that it couldn't list the secrets.
+To list a repo's secrets, keyparity runs `gh secret list`, and GitHub only answers that for a token allowed to read the repo's secrets. The `GITHUB_TOKEN` that Actions gives every job can't be. Its [permissions](https://docs.github.com/en/actions/tutorials/authenticate-with-github_token) cover contents, issues, pull requests and so on, and there's no permission for secrets to grant it. So without `--skip-secrets`, the job stops with exit code 2, with `gh said: gh: To use GitHub CLI in a GitHub Actions workflow, set the GH_TOKEN environment variable.` gh's hint suggests `github.token`, but that token can't read secrets either.
 
 The local half of the check still earns its place in CI. The secrets half is something you run on your own machine, where `gh` is signed in as you:
 
@@ -56,7 +56,7 @@ Pull requests from forks don't get your repo's secrets, so on those the token is
 
 ## Reading the result
 
-- Exit 0: nothing missing.
+- Exit 0: nothing missing, or there was no `.env.example` to check against.
 - Exit 1: something's missing. The report in the job log says what and where.
 - Exit 2: keyparity couldn't run. The log says why. See [[FAQ]].
 
