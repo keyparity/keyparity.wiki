@@ -19,12 +19,33 @@ keyparity audit [options]
 | `--path <dir>` | The folder to audit. Defaults to `.`, the folder you're in. |
 | `--repo <owner/repo>` | The repo whose secrets to check. Defaults to the repo you're in, as `gh` sees it. |
 | `--skip-secrets` | Don't check GitHub secrets. keyparity won't call `gh` at all. |
+| `--org` | Also count the org secrets this repo can use. |
+| `--env <name...>` | Also count these deployment environments' secrets. |
 | `--ignore <glob...>` | Skip files matching these globs, relative to `--path`. Takes more than one: `--ignore "scripts/**" "examples/**"` |
+| `--ignore-name <name...>` | Leave these exact names out of the audit, wherever they turn up. |
 | `--include-tests` | Also scan test files and fixtures, which are skipped by default. See [[How it works]] for the list. |
+| `--no-include-tests` | Skip test files and fixtures even when `keyparity.json` turns them on. |
 | `--strict` | Exit 1 if anything is missing. This is the one for CI. |
 | `--json` | Print JSON instead of the report. |
 
 A heads-up on `--path`: it decides which folder gets scanned, including which `.github/workflows` folder and which `.env.example`. It doesn't decide which repo's secrets get checked. That's still the repo `gh` finds from where you run the command, so pass `--repo` if they differ.
+
+### Config file
+
+Tired of typing the same flags? Put them in a `keyparity.json` in the folder you pass to `--path`:
+
+```json
+{
+  "ignore": ["scripts/**"],
+  "ignoreNames": ["NODE_ENV"],
+  "includeTests": false,
+  "repo": "acme/app"
+}
+```
+
+Every key is optional. `ignore` and `ignoreNames` are lists of strings, `includeTests` is `true` or `false`, and `repo` is `owner/repo`. A flag on the command line beats the same setting in the file. An unknown key, a value of the wrong type or broken JSON stops the audit with exit 2, so a typo can't quietly switch a setting off.
+
+One caution for CI. If your workflow checks out pull requests from forks, the file comes from the pull request too, and its `repo` decides whose secret names get listed with your workflow's credentials. Pass `--repo` explicitly there, and the file can't change it.
 
 ### The report
 
@@ -81,7 +102,7 @@ The report is in color when your terminal supports it. Set `NO_COLOR=1` to turn 
 | --- | --- |
 | 0 | The audit ran. Without `--strict`, that's 0 even when things are missing. |
 | 1 | `--strict` is on and at least one name is CI missing or local missing. Unused names don't count. Also a mistyped flag, and `generate-template --write` when the file exists. |
-| 2 | The audit couldn't run: `gh` isn't installed or signed in, the secrets couldn't be listed, or the folder couldn't be read. The reason goes to stderr. |
+| 2 | The audit couldn't run: `gh` isn't installed or signed in, the secrets couldn't be listed, the folder couldn't be read, or `keyparity.json` is invalid. The reason goes to stderr. |
 
 ### JSON output
 
