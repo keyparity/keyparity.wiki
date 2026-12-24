@@ -14,25 +14,28 @@ src/index.ts                  reads process.env.DB_URL and process.env.API_KEY
 keyparity audit [options]
 ```
 
+Rows marked *Next release* are merged on `main` but not yet in the version on npm (0.1.3). They arrive with v0.2.0.
+
 | Flag | What it does |
 | --- | --- |
 | `--path <dir>` | The folder to audit. Defaults to `.`, the folder you're in. |
 | `--repo <owner/repo>` | The repo whose secrets to check. Defaults to the repo you're in, as `gh` sees it. |
 | `--skip-secrets` | Don't check GitHub secrets. keyparity won't call `gh` at all. |
-| `--org` | Also count the org secrets this repo can use. |
-| `--env <name...>` | Also count these deployment environments' secrets. |
+| `--org` | Also count the org secrets this repo can use. *Next release.* |
+| `--env <name...>` | Also count these deployment environments' secrets. *Next release.* |
 | `--ignore <glob...>` | Skip files matching these globs, relative to `--path`. Takes more than one: `--ignore "scripts/**" "examples/**"` |
-| `--ignore-name <name...>` | Leave these exact names out of the audit, wherever they turn up. |
+| `--ignore-name <name...>` | Leave these exact names out of the audit, wherever they turn up. *Next release.* |
 | `--include-tests` | Also scan test files and fixtures, which are skipped by default. See [[How it works]] for the list. |
-| `--no-include-tests` | Skip test files and fixtures even when `keyparity.json` turns them on. |
+| `--no-include-tests` | Skip test files and fixtures even when `keyparity.json` turns them on. *Next release.* |
 | `--strict` | Exit 1 if anything is missing. This is the one for CI. |
 | `--json` | Print JSON instead of the report. |
+| `--format github` | Print GitHub Actions annotations, so each missing name shows up on the line that reads it. Missing from CI is an error, missing locally a warning, unused a notice. `--json` wins if you pass both. *Next release.* |
 
 A heads-up on `--path`: it decides which folder gets scanned, including which `.github/workflows` folder and which `.env.example`. It doesn't decide which repo's secrets get checked. That's still the repo `gh` finds from where you run the command, so pass `--repo` if they differ.
 
 ### Config file
 
-Tired of typing the same flags? Put them in a `keyparity.json` in the folder you pass to `--path`:
+*Next release.* Tired of typing the same flags? Put them in a `keyparity.json` in the folder you pass to `--path`:
 
 ```json
 {
@@ -102,7 +105,7 @@ The report is in color when your terminal supports it. Set `NO_COLOR=1` to turn 
 | --- | --- |
 | 0 | The audit ran. Without `--strict`, that's 0 even when things are missing. |
 | 1 | `--strict` is on and at least one name is CI missing or local missing. Unused names don't count. Also a mistyped flag, and `generate-template --write` when the file exists. |
-| 2 | The audit couldn't run: `gh` isn't installed or signed in, the secrets couldn't be listed, the folder couldn't be read, or `keyparity.json` is invalid. The reason goes to stderr. |
+| 2 | The audit couldn't run: `gh` isn't installed or signed in, the secrets couldn't be listed, the folder couldn't be read, or (from the next release) `keyparity.json` is invalid. The reason goes to stderr. |
 
 ### JSON output
 
